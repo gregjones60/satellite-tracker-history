@@ -116,7 +116,7 @@ jobs:
           git tag "$RELEASE_TAG" "$RELEASE_SHA"
           git push origin "refs/tags/$RELEASE_TAG"
           python scripts/validate_release.py --version "${RELEASE_TAG#v}" --ref "$RELEASE_TAG"
-      - uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           target_commitish: ${{ steps.commit.outputs.sha }}
