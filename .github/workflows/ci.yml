@@ -32,6 +32,13 @@ jobs:
         with:
           node-version: '22'
       - run: uv pip install -r ${{ matrix.requirements }}
+      # Home Assistant pins its integrations' libraries (e.g. habluetooth) only in
+      # package_constraints.txt, not as install requirements; apply them so the
+      # test harness's patches match the libraries it was written for.
+      - name: Apply Home Assistant package constraints
+        run: |
+          constraints="$(python -c 'import homeassistant, os; print(os.path.join(os.path.dirname(homeassistant.__file__), "package_constraints.txt"))')"
+          uv pip install -r ${{ matrix.requirements }} -c "$constraints"
       - run: bash scripts/check.sh
       - name: Build integration package
         run: python scripts/build_release.py
