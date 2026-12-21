@@ -14,7 +14,10 @@ updates:
     # Stays at the minimum declared in hacs.json until that is raised by hand.
     exclude-paths:
       - requirements_test_min.txt
+    # Must match the version the pinned Home Assistant pins (its package_constraints.txt,
+    # which CI enforces); update it by hand when pytest-homeassistant-custom-component is bumped.
+    ignore:
+      - dependency-name: home-assistant-frontend
     groups:
-      # The harness pins Home Assistant, whose frontend needs its matching package.
       home-assistant:
         patterns: ['*']
