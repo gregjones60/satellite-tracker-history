@@ -7,6 +7,13 @@ then `bash scripts/check.sh`. With [uv](https://docs.astral.sh/uv/):
 `uv venv --python 3.14 .venv && uv pip install --python .venv -r requirements_test.txt`,
 then `PATH="$PWD/.venv/bin:$PATH" bash scripts/check.sh`.
 
+Home Assistant pins some libraries (such as `habluetooth`) only in its
+`package_constraints.txt`, so a fresh install can pull newer, incompatible versions
+and every harness test errors (for example `habluetooth.util ... does not have the
+attribute 'recover_adapter'`). After installing, reinstall with those constraints,
+as CI does:
+`uv pip install --python .venv -r requirements_test.txt -c "$(.venv/bin/python -c 'import homeassistant, os; print(os.path.join(os.path.dirname(homeassistant.__file__), "package_constraints.txt"))')"`.
+
 CI also runs `uvx ruff@0.17.3 check .` and `uvx ruff@0.17.3 format --check .`.
 
 `requirements_test.txt` pins `pytest-homeassistant-custom-component`, which pins a
